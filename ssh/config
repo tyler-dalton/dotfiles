@@ -1,0 +1,56 @@
+# ==================================================
+# SSH - tld 12.08.26
+# ==================================================
+
+# ==================================================
+# Shared HomeLab Settings
+# ==================================================
+
+Host hyprboxx gridboxx gateboxx
+    User dalt
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+
+# ==================================================
+# Meshboxx
+# ==================================================
+
+Host hyprboxx
+    HostName 192.168.10.10
+
+Host gridboxx
+    HostName 192.168.10.11
+
+Host gateboxx
+    HostName 192.168.10.12
+
+# ==================================================
+# Olympus
+# ==================================================
+
+Host talos
+    HostName 192.168.33.11
+
+Host helios
+    HostName 192.168.33.12
+
+Host orion
+    HostName 192.168.33.13
+
+Host argus
+    HostName 192.168.33.14
+
+Host daedalus
+    HostName 192.168.33.15
+
+# ==================================================
+# Meshboxx - Services
+# ==================================================
+
+Host hermes
+    HostName 192.168.50.11
+
+Host pc
+    HostName 192.168.50.12
