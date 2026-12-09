@@ -1,6 +1,8 @@
 # =============
-# SSH - tld 11.14.26
+# SSH - tld 12.08.26
 # =============
+
+alias hyprboxx='ssh dalt@192.168.10.10'
 
 alias talos='ssh dalt@192.168.33.11'
 alias helios='ssh dalt@192.168.33.12'
