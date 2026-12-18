@@ -109,3 +109,6 @@ export PATH="$HOME/.grok/bin:$PATH"
 # <<< grok installer <<<
 
 export ANSIBLE_VAULT_PASSWORD_FILE="$HOME/.config/ansible/olympus-vault-client"
+
+# Hermes Agent
+alias hermes='sudo -H -u hermes /home/hermes/.local/bin/hermes'
