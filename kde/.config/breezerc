@@ -1,0 +1,7 @@
+[Common]
+OutlineEnabled=false
+OutlineIntensity=OutlineOff
+RoundedCorners=false
+ShadowColor=15,15,20
+ShadowSize=ShadowMedium
+ShadowStrength=179
