@@ -1,0 +1,19 @@
+[Icon Theme]
+Name=Zeus
+Comment=Tokyo Night icon overrides for Zeus
+Inherits=breeze-dark,breeze,hicolor
+DisplayDepth=32
+FollowsColorScheme=true
+DesktopDefault=48
+DesktopSizes=16,22,32,48,64,128,256
+Directories=status/22,status/24
+
+[status/22]
+Size=22
+Context=Status
+Type=Fixed
+
+[status/24]
+Size=24
+Context=Status
+Type=Fixed
