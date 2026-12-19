@@ -1,0 +1,11 @@
+/usr/lib/x86_64-linux-gnu/qt6/plugins/kwin/effects/plugins/kwin4_effect_shapecorners.so
+/usr/lib/x86_64-linux-gnu/qt6/plugins/kwin/effects/configs/kwin_shapecorners_config.so
+/usr/share/kwin/shaders/shapecorners.frag
+/usr/share/kwin/shaders/shapecorners_core.frag
+/usr/share/locale/ru/LC_MESSAGES/kcmcorners.mo
+/usr/share/locale/nl/LC_MESSAGES/kcmcorners.mo
+/usr/share/locale/ja/LC_MESSAGES/kcmcorners.mo
+/usr/share/locale/hu/LC_MESSAGES/kcmcorners.mo
+/usr/share/locale/es/LC_MESSAGES/kcmcorners.mo
+/usr/share/locale/zh/LC_MESSAGES/kcmcorners.mo
+/usr/share/locale/de/LC_MESSAGES/kcmcorners.mo
