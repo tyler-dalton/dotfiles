@@ -20,3 +20,20 @@ Thumbs.db
 
 # GitHub CLI authentication
 gh/.config/gh/hosts.yml
+
+# Local backups
+*.bak
+*.backup
+*.old
+
+# Compiled components and build artifacts
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.so
+
+# SSH private keys
+ssh/.ssh/id_*
+!ssh/.ssh/id_*.pub
