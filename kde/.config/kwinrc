@@ -6,6 +6,37 @@ Rows=1
 [EdgeBarrier]
 EdgeBarrier=55
 
+[Effect-blurplus]
+BlurDecorations=true
+BlurFinetune=4
+BlurStrength=8
+BottomCornerRadius=12
+DecorationBlurStrength=4
+DecorationNoiseStrength=0
+DockBlurFinetune=2
+DockBlurStrength=10
+DockCornerRadius=16
+DockNoiseStrength=0
+EdgeLighting=true
+EdgeLightingTooltip=true
+GlowColor=#14FFFFFF
+IgnoreContentBlurRegion=true
+MenuCornerRadius=8
+NoiseStrength=0
+PhysicallyBasedRefraction=true
+RefractionBevelIntensity=11
+RefractionEdgeSize=4
+RefractionExcludeOSD=true
+RefractionExcludeTooltips=true
+RefractionNormalPow=17
+RefractionRGBFringing=0
+RefractionStrength=11
+RimSpecular=true
+RimSpecularScale=4
+RimWidth=13
+TopCornerRadius=12
+WindowClasses=com.mitchellh.ghostty\nghostty\nplasmashell
+
 [Effect-mouseclick]
 Color1=122,162,247
 Color2=158,206,106
@@ -28,7 +59,8 @@ Opacity=90
 MoveResize=70
 
 [Plugins]
-kwin4_effect_shapecornersEnabled=true
+blurEnabled=false
+glassEnabled=true
 magiclampEnabled=true
 mouseclickEnabled=true
 mousemarkEnabled=true
@@ -36,6 +68,7 @@ sheetEnabled=true
 slidebackEnabled=true
 squashEnabled=false
 thumbnailasideEnabled=true
+translucencyEnabled=false
 
 [Round-Corners]
 AnimationDuration=150

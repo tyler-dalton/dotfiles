@@ -1,0 +1,215 @@
+diff --git i/contents/ui/DockBlurBridge.qml w/contents/ui/DockBlurBridge.qml
+new file mode 100644
+index 0000000..dff6580
+--- /dev/null
++++ w/contents/ui/DockBlurBridge.qml
+@@ -0,0 +1,57 @@
++import QtQuick
++import QtQuick.Window
++import "blur" as ZeusBlur
++
++Item {
++    id: bridge
++
++    property Item targetItem: null
++
++    ZeusBlur.BlurHelper {
++        id: helper
++    }
++
++    function refresh() {
++        updateTimer.start()
++    }
++
++    Timer {
++        id: updateTimer
++        interval: 16
++        repeat: false
++
++        onTriggered: {
++            if (bridge.targetItem && bridge.targetItem.visible)
++                helper.apply(bridge.targetItem)
++        }
++    }
++
++    Connections {
++        target: bridge.targetItem
++
++        function onXChanged() { bridge.refresh() }
++        function onYChanged() { bridge.refresh() }
++        function onWidthChanged() { bridge.refresh() }
++        function onHeightChanged() { bridge.refresh() }
++        function onVisibleChanged() { bridge.refresh() }
++    }
++
++    Connections {
++        target: bridge.targetItem ? bridge.targetItem.Window.window : null
++
++        function onVisibleChanged() { bridge.refresh() }
++        function onWidthChanged() { bridge.refresh() }
++        function onHeightChanged() { bridge.refresh() }
++    }
++
++    // Reapply after Nonobeam finishes configuring its panel.
++    Timer {
++        interval: 6000
++        running: true
++        repeat: false
++        onTriggered: bridge.refresh()
++    }
++
++    onTargetItemChanged: refresh()
++    Component.onCompleted: refresh()
++}
+diff --git i/contents/ui/TaskIcon.qml w/contents/ui/TaskIcon.qml
+index 6854172..b4b20a0 100644
+--- i/contents/ui/TaskIcon.qml
++++ w/contents/ui/TaskIcon.qml
+@@ -28,8 +28,8 @@ Item {
+     signal reorderMoved(real mouseLocalX)
+     signal reorderEnded()
+ 
+-    implicitWidth:  baseSize
+-    implicitHeight: baseSize
++    implicitWidth: Math.max(baseSize, Math.ceil(iconDrawSize))
++    implicitHeight: baseSize + 7
+ 
+     // ── Magnification ─────────────────────────────────────────────────────────
+     readonly property real magnification: {
+@@ -58,7 +58,7 @@ Item {
+         // by hoverLift px, neighbours rise less, far icons not at all.
+         anchors {
+             bottom:           parent.bottom
+-            bottomMargin:     3 + Math.round(taskIcon.hoverLift * taskIcon.magnification)
++            bottomMargin:     7 + Math.round(taskIcon.hoverLift * taskIcon.magnification)
+             horizontalCenter: parent.horizontalCenter
+         }
+         Behavior on anchors.bottomMargin { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
+@@ -84,11 +84,11 @@ Item {
+         anchors { bottom: parent.bottom; horizontalCenter: parent.horizontalCenter; bottomMargin: 1 }
+         width: 4; height: 4; radius: 2
+         visible: taskIcon.isWindow && !taskIcon.isLauncher
+-        color:   taskIcon.isActive ? "#ffffff" : "#60626e"
++        color:   taskIcon.isActive ? "#7AA2F7" : "#A9B1D6"
+         Behavior on color { ColorAnimation { duration: 120 } }
+     }
+ 
+-    QQC2.ToolTip.visible: mouseArea.containsMouse && taskIcon.dragMode === 0 && taskIcon.appName !== ""
++    QQC2.ToolTip.visible: false
+     QQC2.ToolTip.text:    taskIcon.appName
+     QQC2.ToolTip.delay:   700
+ 
+diff --git i/contents/ui/main.qml w/contents/ui/main.qml
+index b0fb26c..7de2bad 100644
+--- i/contents/ui/main.qml
++++ w/contents/ui/main.qml
+@@ -96,6 +96,7 @@ PlasmoidItem {
+ 
+     // tasksModel is defined at root level — always in scope, same count as icons shown
+     readonly property int iconCount: tasksModel.count
++    property var iconRepeaterRef: null
+ 
+     // File picker
+     FileDialog {
+@@ -131,7 +132,7 @@ PlasmoidItem {
+     function buildKwinScript() {
+         const id = Plasmoid.containment.id
+         // Panel must fit: magnified icon + vertical padding + the upward hover lift.
+-        const h  = Math.ceil(root.iconSize * root.hoverScale) + root.paddingV * 2 + root.hoverLift
++        const h  = Math.ceil(root.iconSize * root.hoverScale) + root.paddingV * 2 + root.hoverLift + 7
+         return `var p = panelById(${id}); if (p) { p.floating = true; p.alignment = "center"; p.lengthMode = "fit"; p.location = "bottom"; p.hiding = "dodgewindows"; p.height = ${h}; }`
+     }
+ 
+@@ -205,13 +206,26 @@ PlasmoidItem {
+     fullRepresentation: Item {
+         id: dock
+ 
+-        Layout.preferredWidth:  iconRow.implicitWidth  + 2 * root.paddingH
+-        Layout.preferredHeight: iconRow.implicitHeight + 2 * root.paddingV
++        Layout.preferredWidth: root.iconCount * (root.iconSize + root.iconSpacing)
++            + Math.round(root.iconSize * 0.55)
++            + 2 * root.paddingH
++            + Math.ceil(root.iconSize * Math.max(0, root.hoverScale - 1) * 2.5)
++            + 5
++        Layout.preferredHeight: Math.ceil(root.iconSize * root.hoverScale) + 2 * root.paddingV + root.hoverLift + 7
+         implicitWidth:  Layout.preferredWidth
+         implicitHeight: Layout.preferredHeight
+ 
++        Loader {
++            source: "DockBlurBridge.qml"
++            onLoaded: item.targetItem = dockBackground
++        }
++
+         Rectangle {
+-            anchors.fill: parent
++            id: dockBackground
++            anchors.horizontalCenter: parent.horizontalCenter
++            width: iconRow.implicitWidth + 2 * root.paddingH
++            anchors.bottom: parent.bottom
++            height: root.iconSize + 7 + 2 * root.paddingV
+             radius:       root.cornerRadius
+             color:        Qt.rgba(0x1c / 255, 0x1e / 255, 0x24 / 255, root.backgroundOpacity)
+             antialiasing: true
+@@ -219,10 +233,14 @@ PlasmoidItem {
+ 
+         RowLayout {
+             id: iconRow
+-            anchors.centerIn: parent
++            anchors.horizontalCenter: parent.horizontalCenter
++            anchors.bottom: parent.bottom
++            anchors.bottomMargin: root.paddingV
+             spacing: root.iconSpacing
+ 
+             Repeater {
++                id: iconRepeater
++                Component.onCompleted: root.iconRepeaterRef = iconRepeater
+                 model: tasksModel
+                 delegate: TaskIcon {
+                     id: iconDelegate
+@@ -262,15 +280,26 @@ PlasmoidItem {
+                     // Old-style handler — signal param 'mouseLocalX' auto-injected.
+                     // Use root.* instead of local ids (iconRow, iconRepeater) which
+                     // are not reliably in scope inside a delegate signal handler.
+-                    onReorderMoved: {
++                    onReorderMoved: function(mouseLocalX) {
+                         const iconRowX = x + mouseLocalX
+-                        // iconRow.x == root.paddingH when dock fits its content
+-                        root.dragGhostX = root.paddingH + iconRowX
+-                        const slot = root.iconSize + root.iconSpacing
+-                        let di = Math.round((iconRowX - root.iconSize * 0.5) / slot)
+-                        di = Math.max(0, Math.min(root.iconCount - 1, di))
+-                        console.log("[DOCK] onReorderMoved => iconRowX=" + iconRowX.toFixed(1) + " di=" + di)
+-                        root.dragToIndex = di
++                        root.dragGhostX = parent.x + iconRowX
++
++                        let nearest = index
++                        let distance = Infinity
++
++                        for (let i = 0; i < root.iconCount; i++) {
++                            const item = root.iconRepeaterRef.itemAt(i)
++                            if (!item) continue
++
++                            const d = Math.abs(iconRowX - (item.x + item.width / 2))
++
++                            if (d < distance) {
++                                distance = d
++                                nearest = i
++                            }
++                        }
++
++                        root.dragToIndex = nearest
+                     }
+                     onReorderEnded: {
+                         console.log("[DOCK] onReorderEnded from=" + root.dragFromIndex + " to=" + root.dragToIndex)
+@@ -360,7 +389,10 @@ PlasmoidItem {
+         Rectangle {
+             id: dropBar
+             visible: root.dragActive
+-            x:      root.paddingH + Math.max(0, root.dragToIndex) * (root.iconSize + root.iconSpacing) - width / 2
++            x: {
++                const item = iconRepeater.itemAt(root.dragToIndex)
++                return iconRow.x + (item ? item.x : 0) - width / 2
++            }
+             y:      (dock.height - height) / 2
+             width:  3
+             height: root.iconSize * 0.9
