@@ -1,9 +1,11 @@
+adhunna.markdown-previewedit
 astro-build.astro-vscode
 bceskavich.theme-dracula-at-night
 davidanson.vscode-markdownlint
 esbenp.prettier-vscode
 file-icons.file-icons
 foxundermoon.shell-format
+good-code-solutions.md-to-pdf-blazing
 gruntfuggly.todo-tree
 helm-ls.helm-ls
 ms-kubernetes-tools.vscode-kubernetes-tools
