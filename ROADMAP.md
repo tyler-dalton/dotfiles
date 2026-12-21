@@ -24,8 +24,8 @@ Personal backlog for the Kubuntu / KDE Plasma workstation. This is a working lis
 - [ ] Finish lock screen customization.
 - [ ] Customize KRunner and its launch/search experience.
 - [ ] Window rules, positioning and application behavior.
-- [ ] Panel layout and desktop layout.
-- [ ] Window animations.
+- [x] Panel layout and desktop layout.
+- [x] Window animations.
 - [ ] Explore a global theme/profile switcher: wallpapers, colors and compatible application themes together; decide scope before implementation.
 - [ ] Move selected KDE settings and keyboard shortcuts into dotfiles, carefully excluding machine-specific or volatile state.
 - [ ] Explore custom app icons.
@@ -64,3 +64,49 @@ Personal backlog for the Kubuntu / KDE Plasma workstation. This is a working lis
 - Current setup includes Bash, Ghostty, Starship, fzf, GNU Stow, VS Code and LazyVim.
 - Existing fzf helpers include process selection, Git branch selection and SSH host selection; improve rather than replace blindly.
 - Track new ideas here as they arise; prioritize by daily usefulness, complexity and enjoyment.
+
+## Zeus desktop — December 2026
+
+### Completed
+
+- [x] Tokyo Night color scheme and desktop styling.
+- [x] Custom mythology wallpaper collection.
+- [x] SilentSDDM login theme and custom avatar.
+- [x] Customized floating top panel.
+- [x] Native KDE window animations and effects.
+- [x] KWin Glass compatibility patch for KWin 6.6.7.
+- [x] Zeus Glass Plasma style.
+- [x] Customized Nonobeam dock with hover magnification.
+- [x] Custom C++/QML dock blur helper.
+- [x] Independent Glass and blur helper rebuild validation.
+- [x] Stow-managed Plasma layout and panel geometry.
+- [x] Stow-managed global keyboard shortcuts.
+- [x] Stow-managed custom application launchers.
+- [x] Remove obsolete themes and development repositories.
+- [x] Consolidate Helm installations and update shell aliases.
+- [x] Repository structure and configuration cleanup.
+- [x] Shell syntax and ShellCheck validation.
+
+### Next customization phases
+
+- [ ] Explore glass styling for Qt applications, particularly Dolphin.
+- [ ] Develop a custom inherited Zeus icon theme.
+  - Consistent geometric linework.
+  - Monochromatic system and utility icons.
+  - Recognizable brand colors for application icons.
+- [ ] Explore Thunderbird with personal Gmail and university Outlook.
+- [ ] Refine notification styling and desktop integration.
+- [ ] Continue shortcut consistency and discoverability.
+- [ ] Investigate remaining lock screen branding.
+- [ ] Validate Helm 4 workflows before removing Helm 3.
+- [ ] Resolve remaining third-party redistribution licensing.
+- [ ] Review public SSH configuration exposure.
+
+### Known issues
+
+- Dock glass occasionally requires an initial hover after
+  restarting Plasma.
+- Custom compiled effects require compatibility checks after
+  KWin and Qt upgrades.
+
+Full bootstrap automation remains intentionally deferred.
