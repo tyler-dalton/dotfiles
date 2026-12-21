@@ -6,13 +6,34 @@ Rows=1
 [EdgeBarrier]
 EdgeBarrier=55
 
+[Effect-mouseclick]
+Color1=122,162,247
+Color2=158,206,106
+Color3=247,118,142
+Font=FiraCode Nerd Font Mono SemBd,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1,Regular
+LineWidth=3
+RingCount=1
+RingLife=1000
+RingSize=50
+
+[Effect-mousemark]
+Color=255,158,100
+LineWidth=5
+
+[Effect-thumbnailaside]
+MaxWidth=700
+Opacity=90
+
 [Effect-translucency]
-MoveResize=51
+MoveResize=70
 
 [Plugins]
-diminactiveEnabled=false
 kwin4_effect_shapecornersEnabled=true
-translucencyEnabled=false
+mouseclickEnabled=true
+mousemarkEnabled=true
+sheetEnabled=true
+slidebackEnabled=true
+thumbnailasideEnabled=true
 
 [Round-Corners]
 AnimationDuration=150
@@ -30,6 +51,10 @@ padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Tiling][4159a1e5-1235-46f9-b663-f73d08a0246a][11fcf77e-15c0-4d67-91ce-bd84593a66fd]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][4159a1e5-1235-46f9-b663-f73d08a0246a][21065e44-e2fd-4ea2-82c5-daa98897abc0]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
