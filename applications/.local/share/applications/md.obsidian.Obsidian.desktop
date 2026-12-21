@@ -1,0 +1,12 @@
+[Desktop Entry]
+Categories=Office;
+Exec=/home/dalt/Applications/Obsidian.AppImage %U
+Icon=/home/dalt/.local/share/icons/obsidian.png
+Name=Obsidian
+NoDisplay=false
+PrefersNonDefaultGPU=false
+StartupNotify=true
+StartupWMClass=md.obsidian.Obsidian
+Terminal=false
+Type=Application
+X-KDE-SubstituteUID=false

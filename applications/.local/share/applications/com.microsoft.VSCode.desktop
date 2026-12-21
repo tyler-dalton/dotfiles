@@ -1,0 +1,22 @@
+[Desktop Entry]
+Actions=new-empty-window;
+Categories=TextEditor;Development;IDE;
+Comment=Code Editing. Redefined.
+Exec=/usr/share/code/code %F
+GenericName=Text Editor
+Icon=/home/dalt/.local/share/icons/code.png
+Keywords=vscode;
+MimeType=application/x-code-workspace;
+Name=Visual Studio Code
+NoDisplay=false
+PrefersNonDefaultGPU=false
+StartupNotify=false
+StartupWMClass=com.microsoft.VSCode
+Terminal=false
+Type=Application
+X-KDE-SubstituteUID=false
+
+[Desktop Action new-empty-window]
+Exec=/usr/share/code/code --new-window %F
+Icon=vscode
+Name=New Empty Window

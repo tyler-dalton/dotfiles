@@ -1,0 +1,19 @@
+[Desktop Entry]
+Categories=Qt;KDE;System;FileTools;FileManager;
+Exec=dolphin %u
+GenericName=File Manager
+Icon=/home/dalt/.local/share/icons/files.png
+InitialPreference=10
+Keywords=files;file management;file browsing;samba;network shares;Explorer;Finder;
+MimeType=inode/directory;
+Name=files
+NoDisplay=false
+PrefersNonDefaultGPU=false
+StartupNotify=true
+StartupWMClass=dolphin
+Terminal=false
+Type=Application
+X-DBUS-ServiceName=org.kde.dolphin
+X-DocPath=dolphin/index.html
+X-KDE-Shortcuts=Meta+E
+X-KDE-SubstituteUID=false

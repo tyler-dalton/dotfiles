@@ -1,0 +1,29 @@
+[Desktop Entry]
+Actions=new-window;
+Categories=System;TerminalEmulator;
+Comment=A terminal emulator
+DBusActivatable=true
+Exec=/usr/bin/ghostty --gtk-single-instance=true --shell-integration-features=ssh-env
+Icon=/home/dalt/.local/share/icons/terminal.png
+Keywords=terminal;tty;pty;
+Name=terminal
+NoDisplay=false
+PrefersNonDefaultGPU=false
+StartupNotify=true
+StartupWMClass=com.mitchellh.ghostty
+Terminal=false
+TryExec=/usr/bin/ghostty
+Type=Application
+Version=1.0
+X-GNOME-UsesNotifications=true
+X-KDE-Shortcuts=Ctrl+Alt+T
+X-KDE-SubstituteUID=false
+X-TerminalArgAppId=--class=
+X-TerminalArgDir=--working-directory=
+X-TerminalArgExec=-e
+X-TerminalArgHold=--wait-after-command
+X-TerminalArgTitle=--title=
+
+[Desktop Action new-window]
+Exec=/usr/bin/ghostty --gtk-single-instance=true --shell-integration-features=ssh-env
+Name=New Window
