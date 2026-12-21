@@ -4,5 +4,6 @@
 # =============
 
 if [[ -r "$HOME/.local/share/blesh/ble.sh" ]]; then
+    # shellcheck disable=SC1091
     source "$HOME/.local/share/blesh/ble.sh"
 fi

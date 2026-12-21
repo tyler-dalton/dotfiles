@@ -59,8 +59,8 @@ alias hga='helm get all'
 # DEBUG / DRY-RUN / SEARCH / VERSION
 # -------------
 
-alias hdry='helm install --dry-run --debug'
-alias hudry='helm upgrade --install --dry-run --debug'
+alias hdry='helm install --dry-run=client --debug --hide-secret'
+alias hudry='helm upgrade --install --dry-run=client --debug --hide-secret'
 alias hsr='helm search repo'
 alias hv='helm version'
 alias hsrv='helm search repo --version'
@@ -76,7 +76,6 @@ alias hregout='helm registry logout'
 
 # HELM TESTS
 # -------------
-alias hutest='helm unittest'
 alias htest='helm test'
 
 # PLUGINS

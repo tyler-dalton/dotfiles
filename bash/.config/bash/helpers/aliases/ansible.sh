@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # =============
 # ANSIBLE - tld 10.20.26
 # =============

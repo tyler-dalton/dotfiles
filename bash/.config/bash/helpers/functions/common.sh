@@ -88,7 +88,7 @@ bak() {
     local timestamp
     local destination
 
-    timestamp="$(date '+%Y-%m-%d - %H:%M')"
+    timestamp="$(date '+%Y%m%d-%H%M%S')"
     destination="${1}.${timestamp}.bak"
 
     cp -a -- "$1" "$destination" || return 1

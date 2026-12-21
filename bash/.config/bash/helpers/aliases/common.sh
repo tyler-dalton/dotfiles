@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # =============
 # SHELL / NAVIGATION - tld 10.27.26
 # =============
@@ -114,6 +115,6 @@ alias wttr='curl wttr.in'
 alias code-ext='code --list-extensions'
 alias ts='tailscale'
 alias ts-stat='tailscale status'
-alias ts-up='sudo tailscale up --accept-routes --accept-dns=false --operator=dalt'
+alias ts-up='sudo tailscale up --accept-routes --accept-dns=false --operator="$(id -un)"'
 alias ts-d='tailscale down'
 alias tty='sudo screen /dev/ttyUSB0 9600'
