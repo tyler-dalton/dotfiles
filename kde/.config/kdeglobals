@@ -133,8 +133,7 @@ ForegroundPositive=158,206,106
 ForegroundVisited=187,154,247
 
 [General]
-ColorScheme=ZeusTokyoNight
-ColorSchemeHash=2c3f86428c11011a7c64ee1e7f47c274d498ff10
+ColorSchemeHash=f206dd39d79e1b9690afa9d4c57e2ee2f2e044eb
 LastUsedCustomAccentColor=122,162,247
 TerminalApplication=/usr/bin/ghostty --gtk-single-instance=true --shell-integration-features=ssh-env
 TerminalService=com.mitchellh.ghostty.desktop
