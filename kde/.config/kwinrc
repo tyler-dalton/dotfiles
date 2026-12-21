@@ -29,10 +29,12 @@ MoveResize=70
 
 [Plugins]
 kwin4_effect_shapecornersEnabled=true
+magiclampEnabled=true
 mouseclickEnabled=true
 mousemarkEnabled=true
 sheetEnabled=true
 slidebackEnabled=true
+squashEnabled=false
 thumbnailasideEnabled=true
 
 [Round-Corners]
