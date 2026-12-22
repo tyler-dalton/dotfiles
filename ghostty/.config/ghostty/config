@@ -18,7 +18,7 @@ background-opacity = 0.50
 background-blur-radius = 0
 
 scrollback-limit = 100000000
-# Snap to prompt if key is typed, but not if there is a rollig output
+# Snap to prompt if key is typed, but not if there is a rolling output
 scroll-to-bottom = keystroke,no-output
 scrollbar = never
 
