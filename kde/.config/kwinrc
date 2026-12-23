@@ -79,7 +79,7 @@ OutlineThickness=2
 Size=12
 
 [TabBox]
-LayoutName=sidebar
+LayoutName=thumbnail_grid
 
 [Tiling][4159a1e5-1235-46f9-b663-f73d08a0246a][06975b5f-b00c-483d-9112-b1887a8268ab]
 padding=4
