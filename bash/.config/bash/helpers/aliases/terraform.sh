@@ -23,4 +23,4 @@ alias tf-con='terraform console'
 
 # VALIDATE
 # -------------
-alias tf-val='terraform validate"
+alias tf-val='terraform validate'
