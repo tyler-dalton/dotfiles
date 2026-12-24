@@ -20,3 +20,7 @@ alias tf-fmtrchk='terraform fmt -recursive -check'
 # CONSOLE
 # -------------
 alias tf-con='terraform console'
+
+# VALIDATE
+# -------------
+alias tf-val='terraform validate"
