@@ -19,4 +19,4 @@ alias tf-fmtrchk='terraform fmt -recursive -check'
 
 # CONSOLE
 # -------------
-alias tf-console='terraform console'
+alias tf-con='terraform console'
