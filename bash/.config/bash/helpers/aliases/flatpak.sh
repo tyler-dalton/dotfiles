@@ -4,7 +4,7 @@
 # =============
 
 alias flt='flatpak'
-alias flti='flatpak install'
-alias fltrem='flatpak remove'
-alias fltu='flatpak update'
-alias fltlist='flatpak list'
+alias flt-i='flatpak install'
+alias flt-rem='flatpak remove'
+alias flt-u='flatpak update'
+alias flt-list='flatpak list'
