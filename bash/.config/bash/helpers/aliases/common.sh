@@ -24,6 +24,7 @@ alias reload='source ~/.bashrc'
 
 alias dl='cd ~/Downloads'
 alias dk='cd ~/Documents'
+alias dev='cd ~/dev'
 
 alias mkdir='mkdir -pv'
 alias cp='cp -iv'
@@ -58,7 +59,13 @@ alias helpers='code ~/dev/dotfiles/bash/.config/bash/helpers'
 alias dot='code ~/dev/dotfiles'
 alias port='code ~/dev/portfolio'
 alias homelab='code ~/dev/homelab-infra'
+alias pantheon='code ~/dev/pantheon_neuralnetwork'
+alias pyrgos='code ~/dev/pyrgos'
+alias techops='code ~/dev/cincy-techops'
+alias dstow='stow -d "$HOME/dev/dotfiles" -t "$HOME"'
+
 alias nrd='npm run dev'
+
 alias vim='nvim'
 alias vi='nvim'
 alias nv='nvim'
