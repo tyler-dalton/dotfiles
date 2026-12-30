@@ -56,13 +56,25 @@ alias ac='sudo apt clean'
 
 alias bashrc='code ~/dev/dotfiles/bash/.bashrc'
 alias helpers='code ~/dev/dotfiles/bash/.config/bash/helpers'
-alias dot='code ~/dev/dotfiles'
-alias port='code ~/dev/portfolio'
-alias homelab='code ~/dev/homelab-infra'
-alias pantheon='code ~/dev/pantheon_neuralnetwork'
-alias pyrgos='code ~/dev/pyrgos'
-alias techops='code ~/dev/cincy-techops'
 alias dstow='stow -d "$HOME/dev/dotfiles" -t "$HOME"'
+
+alias dot='cd ~/dev/dotfiles'
+alias edot='code ~/dev/dotfiles'
+
+alias port='cd ~/dev/portfolio'
+alias eport='code ~/dev/portfolio'
+
+alias homelab='cd ~/dev/homelab-infra'
+alias ehomelab='code ~/dev/homelab-infra'
+
+alias pan='cd ~/dev/pantheon_neuralnetwork'
+alias epan='code ~/dev/pantheon_neuralnetwork'
+
+alias pyrgos='cd ~/dev/pyrgos'
+alias epyrgos='code ~/dev/pyrgos'
+
+alias techops='cd ~/dev/techops'
+alias etechops='code ~/dev/cincy-techops'
 
 alias nrd='npm run dev'
 
