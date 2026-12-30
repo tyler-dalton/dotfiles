@@ -1,0 +1,2 @@
+# Exclude generated Panel Colorizer widget inventory.
+kde/.config/plasma-org.kde.plasma.desktop-appletsrc filter=plasma-runtime
