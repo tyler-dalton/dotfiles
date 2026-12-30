@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # =============
-# SHELL / NAVIGATION - tld 10.27.26
+# SHELL / NAVIGATION - tld 12.30.26
 # =============
 
 alias ..='cd ..'
@@ -53,12 +53,11 @@ alias ac='sudo apt clean'
 # EDITING & VIEWING HELPERS
 # -------------
 
-alias bashrc='code ~/dotfiles/bash/.bashrc'
-alias helpers='code ~/dotfiles/bash/.config/bash/helpers'
-alias dot='code ~/dotfiles'
-alias port='code ~/portfolio'
-alias dep='code ~/deployment-bags'
-alias homelab='code ~/homelab-infra'
+alias bashrc='code ~/dev/dotfiles/bash/.bashrc'
+alias helpers='code ~/dev/dotfiles/bash/.config/bash/helpers'
+alias dot='code ~/dev/dotfiles'
+alias port='code ~/dev/portfolio'
+alias homelab='code ~/dev/homelab-infra'
 alias nrd='npm run dev'
 alias vim='nvim'
 alias vi='nvim'
